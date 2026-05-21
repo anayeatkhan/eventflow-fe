@@ -27,9 +27,14 @@ export default defineConfig({
     },
   ],
   webServer: {
-    // ← uncomment and fix
     command: "npm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
+    env: {
+      NODE_ENV: "test",
+      NEXT_PUBLIC_API_URL: "http://localhost:8080",
+      API_URL: "http://localhost:8080",
+      API_SECRET_KEY: "test-secret-placeholder",
+    },
   },
 });

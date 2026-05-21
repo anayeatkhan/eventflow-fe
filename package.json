@@ -16,7 +16,8 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:e2e:auth": "playwright test e2e/auth.e2e.ts"
+    "test:e2e:auth": "playwright test e2e/auth.e2e.ts",
+    "validate": "npm run type-check && npm run lint && npm run test:run && npm run test:e2e"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
