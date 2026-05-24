@@ -159,10 +159,14 @@
   --elevation-xl:
     0 20px 25px -5px oklch(0 0 0 / 0.09), 0 8px 10px -6px oklch(0 0 0 / 0.04);
   --elevation-2xl: 0 25px 50px -12px oklch(0 0 0 / 0.18);
+
+  --surface-raised: oklch(0.985 0 0);
 }
 
 /* ── Dark theme ──────────────────────────────────────── */
 .dark {
+  --surface-raised: oklch(0.18 0 0);
+
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -257,4 +261,144 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-muted-foreground/40;
   }
+}
+
+/* Rich text renderer — styles all HTML content from the editor */
+.rich-content {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #404040;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.rich-content p {
+  margin: 0 0 0.5em;
+}
+
+.rich-content b,
+.rich-content strong {
+  font-weight: 600;
+  color: #171717;
+}
+
+.rich-content em,
+.rich-content i {
+  font-style: italic;
+  color: #525252;
+}
+
+.rich-content a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-decoration-color: #93c5fd;
+  text-underline-offset: 2px;
+  transition:
+    color 0.15s,
+    text-decoration-color 0.15s;
+}
+
+.rich-content a:hover {
+  color: #1d4ed8;
+  text-decoration-color: #2563eb;
+}
+
+.rich-content h1 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #171717;
+  margin: 0.75em 0 0.25em;
+}
+.rich-content h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #171717;
+  margin: 0.75em 0 0.25em;
+}
+.rich-content h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #171717;
+  margin: 0.5em 0 0.2em;
+}
+
+.rich-content ul {
+  list-style: disc;
+  padding-left: 1.25em;
+  margin: 0.4em 0;
+}
+
+.rich-content ol {
+  list-style: decimal;
+  padding-left: 1.25em;
+  margin: 0.4em 0;
+}
+
+.rich-content li {
+  margin: 0.15em 0;
+  color: #404040;
+}
+
+.rich-content blockquote {
+  border-left: 2px solid #93c5fd;
+  padding-left: 0.75em;
+  margin: 0.5em 0;
+  color: #737373;
+  font-style: italic;
+}
+
+.rich-content code {
+  background: #f5f5f5;
+  color: #e11d48;
+  font-size: 10px;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+}
+
+.rich-content pre {
+  background: #171717;
+  color: #e5e7eb;
+  font-size: 10px;
+  padding: 0.75em;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+
+.rich-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+  border: 1px solid #e5e5e5;
+}
+
+.rich-content hr {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 0.75em 0;
+}
+
+.rich-content table {
+  width: 100%;
+  font-size: 10px;
+  border-collapse: collapse;
+}
+
+.rich-content th,
+.rich-content td {
+  border: 1px solid #e5e5e5;
+  padding: 0.3em 0.5em;
+  text-align: left;
+}
+
+.rich-content th {
+  background: #f5f5f5;
+  font-weight: 600;
+  color: #525252;
+}
+
+/* Remove margin from last child */
+.rich-content > *:last-child {
+  margin-bottom: 0;
 }
