@@ -19,6 +19,11 @@ export default function Home() {
           Event Moderations
         </Link>
       </Button>
+      <Button variant={"link"}>
+        <Link href={"/events/create"} className="text-xl text-brand-800">
+          Create Event
+        </Link>
+      </Button>
     </div>
   );
 }
