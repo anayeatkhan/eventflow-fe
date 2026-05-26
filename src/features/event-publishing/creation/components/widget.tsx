@@ -6,10 +6,18 @@ import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { Step, Stepper } from "@/components/common/stepper";
+import { cn } from "@/lib/utils";
 
 import { eventBasicsConfig } from "../configs/event-basics.config";
+import { eventDetailsConfig } from "../configs/event-details.config";
 import { EventFormValues, eventSchema } from "../schemas/event.schema";
 import { FieldRenderer } from "./form-engine/renderer/field-renderer";
+import { FormConfig } from "./form-engine/types/form.types";
+
+const STEP_CONFIGS: Record<number, FormConfig> = {
+  0: eventBasicsConfig,
+  1: eventDetailsConfig,
+};
 
 const EVENT_CREATION_STEPS: Step[] = [
   { id: "type", label: "Type", description: "Event type" },
@@ -22,6 +30,20 @@ const EVENT_CREATION_STEPS: Step[] = [
 
 const STEP_FIELDS: Record<number, (keyof EventFormValues)[]> = {
   0: ["eventType", "templateId", "visibility", "pricing"],
+  1: [
+    "eventName",
+    "startDate",
+    "startTime",
+    "endDate",
+    "endTime",
+    "timezone",
+    "location",
+    "banner",
+    "capacity",
+    "shortDescription",
+    "description",
+    "tags",
+  ],
 };
 
 /**
@@ -42,13 +64,31 @@ export default function EventPublishingWidget() {
       pricing: "free",
       eventType: "personal",
       templateId: null,
+      eventName: "",
+      startDate: "",
+      endDate: "",
+      startTime: "",
+      endTime: "",
+      timezone: "",
+      location: {
+        mode: "venue",
+        address: "Via del sole 21",
+        coordinates: {
+          lat: 24.9181,
+          lng: 23.19189,
+        },
+      },
+      banner: null,
+      capacity: 1,
+      shortDescription: "",
     },
   });
 
   const handleContinue = async () => {
     const fields = STEP_FIELDS[currentStep];
 
-    const isValid = await methods.trigger(fields); // validates all fields
+    const isValid = fields ? await methods.trigger(fields) : true;
+
     if (isValid) {
       if (!isLast) setCurrentStep((s) => s + 1);
     }
@@ -71,11 +111,22 @@ export default function EventPublishingWidget() {
         {/* Page body */}
         <div className="mx-auto max-w-5xl px-4 py-10">
           <div className="rounded border border-zinc-200 bg-white p-8">
-            {eventBasicsConfig.map((section) =>
-              section.fields.map((field) => (
-                <FieldRenderer key={field.name} field={field} />
-              )),
-            )}
+            {(STEP_CONFIGS[currentStep] ?? []).map((section, sectionIdx) => (
+              <div
+                key={sectionIdx}
+                // 🚀 Senior Move: This turns every "fields" object into a stylized row/grid group!
+                className={cn(
+                  "grid gap-5 border-b border-zinc-100 pb-6 last:border-0 last:pb-0",
+                  section.fields.length > 1
+                    ? "grid-cols-1 md:grid-cols-2"
+                    : "grid-cols-1",
+                )}
+              >
+                {section.fields.map((field) => (
+                  <FieldRenderer key={field.name} field={field} />
+                ))}
+              </div>
+            ))}
           </div>
 
           {/* Nav controls */}

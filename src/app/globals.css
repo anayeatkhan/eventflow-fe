@@ -402,3 +402,31 @@
 .rich-content > *:last-child {
   margin-bottom: 0;
 }
+
+/* ---- */
+
+/* Ensure Tiptap task lists and images render beautifully */
+.prose ul[data-type="taskList"] {
+  list-style: none;
+  padding: 0;
+}
+.prose ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.prose ul[data-type="taskList"] input[type="checkbox"] {
+  margin-top: 0.25rem;
+  cursor: pointer;
+}
+.prose div[data-youtube-video] {
+  cursor: move;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: 100%;
+}
+.prose div[data-youtube-video] iframe {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+}

@@ -4,40 +4,40 @@ export const eventBasicsConfig = [
   {
     fields: [
       {
-        name: "visibility" as const,
-        type: "selection-card" as const,
+        name: "visibility",
+        type: "selection-card",
         label: "Visibility",
         options: [
           {
-            value: "private" as const,
+            value: "private",
             label: "Private",
             description: "Invite only",
-            ui: { icon: "lock" as const },
+            ui: { icon: "lock" },
           },
           {
-            value: "public" as const,
+            value: "public",
             label: "Public",
             description: "Marketplace",
-            ui: { icon: "globe" as const },
+            ui: { icon: "globe" },
           },
         ],
       },
       {
-        name: "pricing" as const,
-        type: "selection-card" as const,
+        name: "pricing",
+        type: "selection-card",
         label: "Pricing",
         options: [
           {
-            value: "free" as const,
+            value: "free",
             label: "Free",
             description: "RSVP only",
-            ui: { icon: "sparkles" as const },
+            ui: { icon: "sparkles" },
           },
           {
-            value: "paid" as const,
+            value: "paid",
             label: "Paid",
             description: "Ticketing",
-            ui: { icon: "creditCard" as const },
+            ui: { icon: "creditCard" },
           },
         ],
       },
@@ -47,9 +47,9 @@ export const eventBasicsConfig = [
   {
     fields: [
       {
-        name: "eventType" as const,
-        type: "event-type-selector" as const,
+        name: "eventType",
+        type: "event-type-selector",
       },
     ],
   },
-] satisfies FormConfig;
+] as const satisfies FormConfig;
