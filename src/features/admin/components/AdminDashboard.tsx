@@ -1,11 +1,15 @@
 "use client";
 
-import { mockOrganisers } from "../data/mock-organisers";
+import type { Organiser } from "../types";
 import AdminHeader from "./AdminHeader";
 import AdminSidebar from "./AdminSidebar";
 import OrganisersTable from "./OrganisersTable";
 
-export default function AdminDashboard() {
+interface Props {
+  organisers: Organiser[];
+}
+
+export default function AdminDashboard({ organisers }: Props) {
   return (
     <div className="flex h-screen bg-white">
       {/* Left: Sidebar */}
@@ -14,7 +18,7 @@ export default function AdminDashboard() {
       {/* Right: Main content area */}
       <div className="flex flex-1 flex-col min-w-0">
         <AdminHeader />
-        <OrganisersTable organisers={mockOrganisers} />
+        <OrganisersTable organisers={organisers} />
       </div>
     </div>
   );

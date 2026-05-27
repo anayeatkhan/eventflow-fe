@@ -1,17 +1,4 @@
-export interface Organiser {
-  id: string;
-  name: string;
-  initials: string;
-  city: string;
-  state: string;
-  sinceMonth: string;
-  sinceYear: string;
-  tier: "PRO" | "STUDIO" | "STARTER";
-  events: number;
-  attendees: number;
-  gmv: number; // in thousands
-  health: "GOOD" | "WARN" | "DOWN";
-}
+import type { Organiser } from "../types";
 
 export const mockOrganisers: Organiser[] = [
   {
@@ -155,3 +142,8 @@ export const mockOrganisers: Organiser[] = [
     health: "WARN",
   },
 ];
+
+export async function getOrganisers(): Promise<Organiser[]> {
+  // TODO: Replace with actual API call when backend is ready
+  return await Promise.resolve(mockOrganisers);
+}

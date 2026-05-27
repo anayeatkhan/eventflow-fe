@@ -1,5 +1,3 @@
-"use client";
-
 import { GroupIcon } from "lucide-react";
 
 export default function AdminSidebar() {

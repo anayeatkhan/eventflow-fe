@@ -1,6 +1,6 @@
 "use client";
 
-import type { Organiser } from "../data/mock-organisers";
+import type { Organiser } from "../types";
 
 interface Props {
   organisers: Organiser[];

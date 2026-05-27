@@ -1,5 +1,3 @@
-"use client";
-
 import { BellIcon, SearchIcon } from "lucide-react";
 
 export default function AdminHeader() {
