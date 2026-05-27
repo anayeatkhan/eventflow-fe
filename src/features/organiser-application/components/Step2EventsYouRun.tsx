@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 import type { OrganiserApplicationData } from "../schemas/organiser-application.schema";
 
-// ── Category definitions ────────────────────────────
+// Category definitions
 const CATEGORIES = [
   { label: "Music", dotColor: "bg-red-500" },
   { label: "Tech", dotColor: "bg-purple-500" },
@@ -28,7 +28,7 @@ const CATEGORIES = [
   { label: "Business", dotColor: "bg-violet-500" },
 ] as const;
 
-// ── Select options ──────────────────────────────────
+// Select options
 const EVENTS_PER_YEAR_OPTIONS = [
   "1 – 6",
   "7 – 12",

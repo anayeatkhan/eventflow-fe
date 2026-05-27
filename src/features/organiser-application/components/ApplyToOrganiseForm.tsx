@@ -35,7 +35,7 @@ export default function ApplyToOrganiseForm() {
     mode: "onTouched",
   });
 
-  // ── Step navigation ──────────────────────────────
+  // Step navigation
   async function handleContinue() {
     // Step 3 (index 2) is entirely optional — skip validation
     if (step === 2) {
