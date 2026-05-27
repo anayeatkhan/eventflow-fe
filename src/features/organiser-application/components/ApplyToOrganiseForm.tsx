@@ -32,7 +32,7 @@ export default function ApplyToOrganiseForm() {
       organiserApplicationSchema,
     ) as unknown as Resolver<OrganiserApplicationData>,
     defaultValues: DEFAULT_FORM_VALUES,
-    mode: "onTouched",
+    mode: "onChange",
   });
 
   // Step navigation
