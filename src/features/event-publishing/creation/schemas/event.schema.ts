@@ -1,7 +1,13 @@
 import { isAfter, isValid, parse } from "date-fns";
 import { z } from "zod";
 
+import { EVENT_TYPES, TemplateId } from "../components/event-type-selector";
+import { campaignConfigSchema } from "./event-config/campaign-config.schema";
+import { personalConfigSchema } from "./event-config/personal-config.schema";
+import { techConfigSchema } from "./event-config/tech-config.schema";
+import { promoCodesSchema } from "./promo-codes.schema";
 import { uploadedImageSchema } from "./shared/image.schema";
+import { ticketTiersSchema } from "./ticket-tiers.schema";
 
 export const isValidDateTimeRange = (
   startDate: string,
@@ -41,12 +47,17 @@ export const locationSchema = z.discriminatedUnion("mode", [
   onlineLocationSchema,
 ]);
 
+const VALID_PERSONAL_TEMPLATES =
+  EVENT_TYPES.find((e) => e.id === "personal")?.templates?.map((t) => t.id) ||
+  [];
+
 export const eventSchema = z
   .object({
     visibility: z.enum(["private", "public"]),
     pricing: z.enum(["free", "paid"]),
     eventType: z.enum(["personal", "tech", "campaign"]),
-    templateId: z.string().nullable(),
+    // templateId: z.string().nullable(),
+    templateId: z.custom<TemplateId>().nullable(),
     eventName: z.string().min(3, "Event name must be at least 3 characters."),
     startDate: z.string().min(1, "Start date is required."),
     startTime: z.string().min(1, "Start time is required."),
@@ -79,14 +90,79 @@ export const eventSchema = z
       .array(z.string())
       .min(1, "Please select at least one tag.")
       .max(5, "You can select up to 5 tags only."),
+
+    techConfig: techConfigSchema.nullable(),
+    campaignConfig: campaignConfigSchema.nullable(),
+    personalConfig: personalConfigSchema.nullable(),
+
+    ticketTiers: ticketTiersSchema,
+    promoCodes: promoCodesSchema,
   })
   .superRefine((data, ctx) => {
-    if (data.eventType === "personal" && !data.templateId) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "Please select a template to continue.",
-        path: ["templateId"],
-      });
+    // ─── 1. Strict Template Verification ─────────────────────────────────────
+    if (data.eventType === "personal") {
+      if (!data.templateId) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please select a template to continue.",
+          path: ["templateId"],
+        });
+      } else if (!VALID_PERSONAL_TEMPLATES.includes(data.templateId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Selected template is invalid or corrupted.",
+          path: ["templateId"],
+        });
+      }
+    }
+
+    if (data.eventType === "personal") {
+      if (!data.personalConfig) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please complete your invitation card setup.",
+          path: ["personalConfig"],
+        });
+      }
+    }
+
+    // ─── 3. Tech Config Required When eventType === "tech" ──────────────────────
+    if (data.eventType === "tech") {
+      if (!data.techConfig) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message:
+            "Please configure your conference schedule, speakers, and passes.",
+          path: ["techConfig"],
+        });
+      }
+      // Zod already validates the shape if techConfig is non-null,
+      // but we surface a top-level sentinel so the stepper can block "Continue".
+    }
+
+    // ─── 2. Pricing Model Compatibility Matrix ──────────────────────────────
+    const selectedTypeConfig = EVENT_TYPES.find((e) => e.id === data.eventType);
+
+    if (selectedTypeConfig) {
+      const allowedModel = selectedTypeConfig.pricing; // "free" | "paid" | "both"
+
+      // Form is 'free', but target event type demands 'paid'
+      if (data.pricing === "free" && allowedModel === "paid") {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `"${selectedTypeConfig.label}" is exclusive to paid tiers.`,
+          path: ["eventType"],
+        });
+      }
+
+      // Form is 'paid', but target event type only permits 'free' (Resiliency fallback)
+      if (data.pricing === "paid" && allowedModel === "free") {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `"${selectedTypeConfig.label}" cannot accept payments.`,
+          path: ["eventType"],
+        });
+      }
     }
 
     // Clean, robust date checking

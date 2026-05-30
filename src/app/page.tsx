@@ -24,6 +24,16 @@ export default function Home() {
           Create Event
         </Link>
       </Button>
+      {/* <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <ScheduleBuilder />
+        <SpeakersPanel />
+      </div>
+      <PassesPanel /> */}
+
+      {/* <FormProvider {...method}>
+        <CampaignHighlightsField />
+        <LeadCaptureFieldsField />
+      </FormProvider> */}
     </div>
   );
 }

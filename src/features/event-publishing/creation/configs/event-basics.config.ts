@@ -12,13 +12,19 @@ export const eventBasicsConfig = [
             value: "private",
             label: "Private",
             description: "Invite only",
-            ui: { icon: "lock" },
+            ui: {
+              icon: "lock",
+              iconClass: "bg-amber-50 text-amber-600 dark:bg-amber-950/20",
+            },
           },
           {
             value: "public",
             label: "Public",
             description: "Marketplace",
-            ui: { icon: "globe" },
+            ui: {
+              icon: "globe",
+              iconClass: "bg-blue-50 text-blue-600 dark:bg-blue-950/20",
+            },
           },
         ],
       },

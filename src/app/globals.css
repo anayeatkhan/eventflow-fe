@@ -430,3 +430,10 @@
   height: 100%;
   border-radius: 0.5rem;
 }
+
+.modal-input {
+  @apply w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2.5
+         text-[13px] text-gray-900 placeholder:text-gray-300
+         outline-none transition-all
+         focus:border-gray-400 focus:bg-white focus:shadow-[0_0_0_3px_rgba(0,0,0,0.06)];
+}

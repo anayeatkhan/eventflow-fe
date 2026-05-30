@@ -5,6 +5,7 @@ import { FieldMap, FormValues } from "./form.types";
 // that is not accounted for in either FieldMap or NonRenderableFields.
 
 // assertions.ts
+// type DerivedFields = "templateId"; // set programmatically, not via a standalone field component
 type DerivedFields = "templateId"; // set programmatically, not via a standalone field component
 
 type RenderableFormKeys = Exclude<keyof FormValues, DerivedFields>;

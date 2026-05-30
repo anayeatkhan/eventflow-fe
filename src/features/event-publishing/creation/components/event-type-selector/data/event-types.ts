@@ -40,7 +40,7 @@ export const EVENT_TYPES: EventType[] = [
     description:
       "Weddings, birthdays, anniversaries. Start blank or from a template.",
     icon: Heart,
-    pricing: "free",
+    pricing: "both",
     templates: [
       {
         id: "wedding",
@@ -103,7 +103,7 @@ export const EVENT_TYPES: EventType[] = [
   },
   {
     id: "campaign",
-    label: "Free campaign",
+    label: "campaign",
     description: "Promotional page with product showcases and lead capture.",
     icon: Megaphone,
     pricing: "paid",

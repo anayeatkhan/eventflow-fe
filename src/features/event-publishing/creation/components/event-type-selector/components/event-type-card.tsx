@@ -7,6 +7,8 @@ import { EventType } from "../data/event-types";
 interface EventTypeCardProps {
   eventType: EventType;
   selected: boolean;
+  disabled: boolean;
+  disabledReason: string | null;
   onSelect: (id: EventType["id"]) => void;
 }
 
@@ -14,6 +16,8 @@ export function EventTypeCard({
   eventType,
   selected,
   onSelect,
+  disabled,
+  disabledReason,
 }: EventTypeCardProps) {
   const Icon = eventType.icon;
 
@@ -33,6 +37,7 @@ export function EventTypeCard({
           ? "border-amber-400 shadow-[0_0_0_1px] shadow-amber-400"
           : "border-stone-200 hover:border-stone-300 hover:shadow-sm",
       )}
+      disabled={disabled}
     >
       {/* Selected badge */}
       {selected && (
@@ -62,6 +67,12 @@ export function EventTypeCard({
           {eventType.description}
         </span>
       </span>
+
+      {disabledReason && (
+        <span className="text-[10px] text-red-500 font-medium tracking-wide mt-1">
+          {disabledReason}
+        </span>
+      )}
     </button>
   );
 }

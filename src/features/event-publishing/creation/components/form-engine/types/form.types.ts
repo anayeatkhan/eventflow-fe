@@ -1,5 +1,7 @@
 import { EventFormValues } from "@/features/event-publishing/creation/schemas/event.schema";
 
+import { EventTypeId } from "../../event-type-selector";
+
 export type IconName = "lock" | "globe" | "sparkles" | "creditCard";
 
 export type SelectionOption<T extends string> = {
@@ -14,7 +16,7 @@ export type SelectionOption<T extends string> = {
 
 export type FormValues = EventFormValues;
 
-// 1. The Senior Magic: Recursive Path Finder
+// 1. The Senior Magic: Recursive Path Finder (Stays unchanged, automatically resolves new sub-objects!)
 export type FieldPath<T> = T extends RegExp | Date
   ? never
   : T extends object
@@ -26,7 +28,6 @@ export type FieldPath<T> = T extends RegExp | Date
     : never;
 
 // 2. The Updated BaseField Definition
-// It takes the full FormSchema, the field type, and constrains the permitted names
 type BaseField<
   FormSchema extends object,
   Type extends string,
@@ -39,7 +40,7 @@ type BaseField<
   required?: boolean;
 };
 
-// 3. Refactored Field Definitions
+// ─── EXISTING PRIMITIVE FIELD DEFINITIONS ────────────────────────────────────
 export type SelectionCardField<T extends string> = BaseField<
   FormValues,
   "selection-card",
@@ -53,7 +54,9 @@ export type TextInputField<
   Name extends FieldPath<FormValues> = FieldPath<FormValues>,
 > = BaseField<FormValues, "text-input", Name> & {
   label: string;
+  placeholder?: string;
 };
+
 export type DateInputField = BaseField<
   FormValues,
   "date-input",
@@ -82,7 +85,15 @@ export type EventTypeSelectorField = BaseField<
   FormValues,
   "event-type-selector",
   "eventType"
->;
+> & {
+  getDisabledState?: (
+    optionId: EventTypeId,
+    currentFormState: FormValues,
+  ) => {
+    disabled: boolean;
+    reason?: string;
+  };
+};
 
 export type LocationField = BaseField<
   FormValues,
@@ -92,20 +103,15 @@ export type LocationField = BaseField<
   label?: string;
 };
 
-// 🚀 Senior Fix: Convert to a type intersection and supply the generic parameters
 export type ImageUploadField = BaseField<
   FormValues,
   "image-upload",
-  "banner" // 🎯 Constrained directly to the 'banner' property in your eventSchema
+  "banner"
 > & {
-  /** "1600x900" style hint shown under the dropzone */
   recommendedSize?: { width: number; height: number };
-  /** bytes; defaults to MAX_IMAGE_BYTES */
   maxSize?: number;
-  /** mime types; defaults to ACCEPTED_IMAGE_TYPES */
   accept?: readonly string[];
-  /** aspect ratio of the preview frame */
-  aspectRatio?: number; // e.g. 16/9
+  aspectRatio?: number;
 };
 
 export type NumberInputField<
@@ -131,8 +137,39 @@ export type TagSelectorField = BaseField<FormValues, "tag-selector", "tags"> & {
   options: string[];
 };
 
-// 4. Mapping and Configuration remain unchanged but are now 100% type-safe
+export type TechConfigField = BaseField<
+  FormValues,
+  "tech-config",
+  "techConfig"
+>;
+
+export type CampaignConfigField = BaseField<
+  FormValues,
+  "campaign-config",
+  "campaignConfig"
+>;
+
+export type PersonalConfigField = BaseField<
+  FormValues,
+  "personal-config",
+  "personalConfig"
+>;
+
+export type TicketTiersField = BaseField<
+  FormValues,
+  "ticket-tiers",
+  "ticketTiers"
+>;
+
+export type PromoCodesField = BaseField<
+  FormValues,
+  "promo-codes",
+  "promoCodes"
+>;
+
+// 3. Updated Type Map Matrix Containing Deep Configuration Schemas
 export type FieldMap = {
+  // Step 00 / 01 Fields
   eventType: EventTypeSelectorField;
   visibility: SelectionCardField<FormValues["visibility"]>;
   pricing: SelectionCardField<FormValues["pricing"]>;
@@ -148,6 +185,12 @@ export type FieldMap = {
   capacity: NumberInputField<"capacity">;
   description: RichTextField;
   tags: TagSelectorField;
+  techConfig: TechConfigField;
+  campaignConfig: CampaignConfigField;
+  personalConfig: PersonalConfigField;
+
+  ticketTiers: TicketTiersField;
+  promoCodes: PromoCodesField;
 };
 
 export type FormField<K extends keyof FieldMap> = FieldMap[K];
@@ -156,3 +199,10 @@ type ConfigField = FieldMap[keyof FieldMap];
 export type FormConfig = Array<{
   fields: ConfigField[];
 }>;
+
+// Replace any rough cast inside FieldRegistryContract props with this signature:
+export type FieldRegistryContract = {
+  [T in FieldMap[keyof FieldMap]["type"]]: React.ComponentType<{
+    field: Extract<FieldMap[keyof FieldMap], { type: T }>;
+  }>;
+};

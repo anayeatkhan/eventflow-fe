@@ -3,21 +3,20 @@ import "@/features/event-publishing/creation/components/form-engine/types/assert
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 
 import { Step, Stepper } from "@/components/common/stepper";
 import { cn } from "@/lib/utils";
 
 import { eventBasicsConfig } from "../configs/event-basics.config";
+import { eventCampaignConfigConfig } from "../configs/event-campaign-config";
 import { eventDetailsConfig } from "../configs/event-details.config";
+import { eventPersonalConfigConfig } from "../configs/event-personal-config.config";
+import { eventTechConfigConfig } from "../configs/event-tech-config.config";
+import { eventTicketsConfig } from "../configs/event-ticket.config";
 import { EventFormValues, eventSchema } from "../schemas/event.schema";
 import { FieldRenderer } from "./form-engine/renderer/field-renderer";
 import { FormConfig } from "./form-engine/types/form.types";
-
-const STEP_CONFIGS: Record<number, FormConfig> = {
-  0: eventBasicsConfig,
-  1: eventDetailsConfig,
-};
 
 const EVENT_CREATION_STEPS: Step[] = [
   { id: "type", label: "Type", description: "Event type" },
@@ -44,12 +43,10 @@ const STEP_FIELDS: Record<number, (keyof EventFormValues)[]> = {
     "description",
     "tags",
   ],
+  2: ["techConfig", "campaignConfig", "personalConfig"],
+  3: ["ticketTiers", "promoCodes"],
 };
 
-/**
- * Demo usage — replace this with your real multi-step form logic.
- * The Stepper itself is fully controlled: you own `currentStep` state.
- */
 export default function EventPublishingWidget() {
   const [currentStep, setCurrentStep] = useState(0);
 
@@ -63,12 +60,12 @@ export default function EventPublishingWidget() {
       visibility: "public",
       pricing: "free",
       eventType: "personal",
-      templateId: null,
-      eventName: "",
-      startDate: "",
-      endDate: "",
-      startTime: "",
-      endTime: "",
+      templateId: "wedding",
+      eventName: "React Talks",
+      startDate: "2026-05-29",
+      endDate: "2026-06-02",
+      startTime: "11:52",
+      endTime: "11:52",
       timezone: "",
       location: {
         mode: "venue",
@@ -81,13 +78,62 @@ export default function EventPublishingWidget() {
       banner: null,
       capacity: 1,
       shortDescription: "",
+      techConfig: null,
+      description: "",
+      tags: [],
+      campaignConfig: null,
+      personalConfig: null,
+
+      ticketTiers: [
+        {
+          id: "default-1",
+          name: "General admission",
+          price: "",
+          qty: "",
+          saleWindow: { start: "now", end: "event day" },
+        },
+      ],
+      promoCodes: [],
     },
   });
 
+  const eventType = useWatch({ control: methods.control, name: "eventType" });
+  const STEP_CONFIGS: Record<number, FormConfig> = {
+    0: eventBasicsConfig,
+    1: eventDetailsConfig,
+    2:
+      eventType === "tech"
+        ? eventTechConfigConfig
+        : eventType === "campaign"
+          ? eventCampaignConfigConfig
+          : eventType === "personal"
+            ? eventPersonalConfigConfig
+            : [],
+    3: eventTicketsConfig, // 👈 add this
+  };
+
+  const handleStepNavigation = async (targetStep: number) => {
+    // Rule 1: If the user is navigating BACKWARDS, always let them through immediately.
+    if (targetStep < currentStep) {
+      setCurrentStep(targetStep);
+      return;
+    }
+
+    // Rule 2: If they are trying to jump FORWARDS via headers, force-validate the current step fields first.
+    const fields = STEP_FIELDS[currentStep];
+    const isValid = fields ? await methods.trigger(fields) : true;
+    console.log(isValid, 19);
+    if (isValid) {
+      setCurrentStep(targetStep);
+    }
+  };
+
   const handleContinue = async () => {
+    console.log(methods.formState, 198);
     const fields = STEP_FIELDS[currentStep];
 
     const isValid = fields ? await methods.trigger(fields) : true;
+    console.log(isValid, 22);
 
     if (isValid) {
       if (!isLast) setCurrentStep((s) => s + 1);
@@ -102,14 +148,16 @@ export default function EventPublishingWidget() {
             <Stepper
               steps={EVENT_CREATION_STEPS}
               currentStep={currentStep}
-              onStepClick={setCurrentStep}
+              onStepClick={(targetStep: number) =>
+                void handleStepNavigation(targetStep)
+              }
               allowStepClick="completed"
             />
           </div>
         </header>
 
         {/* Page body */}
-        <div className="mx-auto max-w-5xl px-4 py-10">
+        <div className="mx-auto max-w-7xl px-4 py-10">
           <div className="rounded border border-zinc-200 bg-white p-8">
             {(STEP_CONFIGS[currentStep] ?? []).map((section, sectionIdx) => (
               <div
