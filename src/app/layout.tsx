@@ -1,6 +1,6 @@
 import "./globals.css";
-import "@/lib/env.server"; // validates server env at startup
-import "@/lib/env.client"; // validates public env at startup
+import "@/lib/env.server";
+import "@/lib/env.client";
 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
@@ -43,7 +43,9 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col">
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <div className="min-h-screen bg-[#fafafa]">{children}</div>
+        </QueryProvider>
       </body>
     </html>
   );
