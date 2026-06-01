@@ -54,10 +54,7 @@ export async function EventModerationRoot({
   };
 
   return (
-    <section
-      className="min-h-screen w-full px-6 py-10 md:px-10"
-      style={{ backgroundColor: "oklch(0.96 0.008 80)" }}
-    >
+    <section className="min-h-screen w-full py-10">
       <div className="mx-auto max-w-7xl space-y-6">
         <EventModerationHeader counts={counts.all} />
 
