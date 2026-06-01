@@ -29,6 +29,10 @@ const eslintConfig = defineConfig([
       "unused-imports": unusedImports,
     },
     rules: {
+      // 👇 THE PERMANENT FIX: Turns off linebreak errors completely across the workspace
+      "prettier/prettier": ["error", { endOfLine: "auto" }],
+      "linebreak-style": "off",
+
       "react/react-in-jsx-scope": "off",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
