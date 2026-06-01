@@ -19,8 +19,6 @@ import { parseTime, toTimeInputValue } from "../utils";
 import { ScheduleGrid } from "./schedule-grid";
 
 export function ScheduleBuilder() {
-  // useShallow prevents a new array reference on every render, fixing the
-  // "getServerSnapshot should be cached" / infinite-loop errors.
   const days = useConferenceStore(
     useShallow((s) =>
       Object.values(s.days).sort((a, b) => a.position - b.position),
@@ -32,8 +30,6 @@ export function ScheduleBuilder() {
     days[0]?.id ?? null,
   );
 
-  // Pure derivation during render — never call setState here.
-  // If the stored activeDayId is no longer valid, fall back to the first day.
   const validActiveDayId: DayId | null =
     days.length === 0
       ? null
@@ -107,7 +103,6 @@ function DaySettingsPopover({ day }: { day: ConferenceDay }) {
   const [start, setStart] = useState(toTimeInputValue(day.startMinutes));
   const [end, setEnd] = useState(toTimeInputValue(day.endMinutes));
 
-  // Sync local fields when the active day switches — render-time guard.
   const [syncedDayId, setSyncedDayId] = useState(day.id);
   if (day.id !== syncedDayId) {
     setSyncedDayId(day.id);

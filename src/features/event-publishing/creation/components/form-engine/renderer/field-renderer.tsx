@@ -8,8 +8,6 @@ interface FieldRendererProps<K extends keyof FieldMap> {
 export function FieldRenderer<K extends keyof FieldMap>({
   field,
 }: FieldRendererProps<K>) {
-  // Senior Move: Cast through 'unknown' directly to the specific FormField scope.
-  // This satisfies ESLint while keeping the runtime component execution 100% type-safe.
   const Component = fieldRegistry[
     field.type
   ] as unknown as React.ComponentType<{

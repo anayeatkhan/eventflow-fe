@@ -1,8 +1,5 @@
 import { z } from "zod";
 
-// Mirror only what the form needs to validate — not the full store shape.
-// The store is the runtime editor; this schema is the "commit checkpoint."
-
 export const techConfigSchema = z.object({
   conferenceName: z.string().min(1, "Conference name is required."),
   days: z

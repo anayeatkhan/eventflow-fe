@@ -9,7 +9,7 @@ export const promoCodeSchema = z.object({
     .refine((v) => v !== "" && !isNaN(parseFloat(v)) && parseFloat(v) > 0, {
       message: "Enter a valid discount value.",
     }),
-  limit: z.string(), // "" = unlimited; validated loosely
+  limit: z.string(),
   used: z.number().int().nonnegative(),
   status: z.enum(["active", "paused"]),
 });

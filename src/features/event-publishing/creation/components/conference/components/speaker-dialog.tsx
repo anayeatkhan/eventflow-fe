@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -26,9 +26,9 @@ export function SpeakerDialog({
   onOpenChange,
   speakerId,
 }: SpeakerDialogProps) {
-  const existing = useConferenceStore((s) =>
-    speakerId ? s.speakers[speakerId] : undefined,
-  );
+  // const existing = useConferenceStore((s) =>
+  //   speakerId ? s.speakers[speakerId] : undefined,
+  // );
   const addSpeaker = useConferenceStore((s) => s.addSpeaker);
   const updateSpeaker = useConferenceStore((s) => s.updateSpeaker);
   const removeSpeaker = useConferenceStore((s) => s.removeSpeaker);
@@ -38,13 +38,9 @@ export function SpeakerDialog({
   const [org, setOrg] = useState("");
   const [bio, setBio] = useState("");
 
-  useEffect(() => {
-    if (!open) return;
-    // setName(existing?.name ?? "");
-    // setRole(existing?.role ?? "");
-    // setOrg(existing?.org ?? "");
-    // setBio(existing?.bio ?? "");
-  }, [open, existing]);
+  // useEffect(() => {
+  //   if (!open) return;
+  // }, [open, existing]);
 
   const canSave = name.trim().length > 0;
 

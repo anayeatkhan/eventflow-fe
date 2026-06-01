@@ -6,11 +6,11 @@ import { EventSidebar } from "@/components/event-detail/sidebar";
 import { TechView } from "@/components/event-detail/tech-view";
 import { DetailedEvent } from "@/types/event-detail";
 
-// Complete, valid mock dataset ensuring all conditional properties are populated
+// dummy data (temporary)
 const COMPLETE_MOCK_EVENT_RECORD: DetailedEvent = {
   visibility: "public",
   pricing: "paid",
-  eventType: "tech", // Switch values here ("tech" | "campaign" | "personal") to preview layout states
+  eventType: "campaign", // for seeing other two types, change this value to 'personal' or 'tech'
   templateId: "tech_summit_bold",
   eventName: "Global Tech Architecture Summit 2026",
   startDate: "2026-09-15",
@@ -71,7 +71,7 @@ const COMPLETE_MOCK_EVENT_RECORD: DetailedEvent = {
       status: "active",
     },
   ],
-  // 100% Comprehensive Tech Configuration Frame Block Mapped
+
   techConfig: {
     conferenceName: "Enterprise Scalability Platform Tracks",
     speakers: [
@@ -135,7 +135,7 @@ const COMPLETE_MOCK_EVENT_RECORD: DetailedEvent = {
       },
     ],
   },
-  // 100% Comprehensive Campaign Configuration Frame Block Mapped
+
   campaignConfig: {
     goal: "product_launch",
     primaryCtaType: "book_ticket",
@@ -167,7 +167,7 @@ const COMPLETE_MOCK_EVENT_RECORD: DetailedEvent = {
       company: { enabled: true, required: false },
     },
   },
-  // 100% Comprehensive Personal Configuration Frame Block Mapped
+
   personalConfig: {
     cardName: "Architectural Keynote Gala Invitation",
     cardMessage:
@@ -194,12 +194,10 @@ const COMPLETE_MOCK_EVENT_RECORD: DetailedEvent = {
 };
 
 export default function EventDetailPage() {
-  // Simulates standard server-side fetching mechanics
   const event: DetailedEvent = COMPLETE_MOCK_EVENT_RECORD;
 
   return (
     <div className="min-h-screen bg-[#fafafa] pb-24">
-      {/* Immersive Hero Banner Section Area Component Layout */}
       <div className="relative h-72 md:h-96 w-full bg-neutral-900 overflow-hidden">
         {event.banner ? (
           <img
@@ -229,9 +227,7 @@ export default function EventDetailPage() {
         </div>
       </div>
 
-      {/* Main Structural Layout Content Matrix Grid */}
       <div className="max-w-7xl mx-auto px-6 mt-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
-        {/* Left Column Area Block Content Info (2/3 Grid Distribution Space) */}
         <div className="lg:col-span-2 space-y-10">
           <div>
             <h2 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">
@@ -251,7 +247,6 @@ export default function EventDetailPage() {
             </p>
           </div>
 
-          {/* Render Mapped Framework Target Tags */}
           <div className="flex flex-wrap gap-2">
             {event.tags.map((tag) => (
               <span
@@ -263,7 +258,6 @@ export default function EventDetailPage() {
             ))}
           </div>
 
-          {/* Conditional Component Execution Injectors */}
           {event.eventType === "tech" && event.techConfig && (
             <TechView config={event.techConfig} />
           )}
@@ -276,124 +270,6 @@ export default function EventDetailPage() {
         </div>
 
         <EventSidebar event={event} />
-        {/* Right Sticky Sidebar Control Checkout Block Component (1/3 Grid Space) */}
-        {/* <div className="space-y-6 lg:sticky lg:top-6 h-fit">
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm space-y-6">
-            <div className="space-y-4 text-sm border-b border-gray-100 pb-5">
-              <div className="flex items-start gap-3 text-gray-700">
-                <Calendar className="h-5 w-5 text-gray-400 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold">
-                    Starts: {event.startDate} @ {event.startTime}
-                  </p>
-                  <p className="font-bold text-gray-900">
-                    Ends: {event.endDate} @ {event.endTime}
-                  </p>
-                  <p className="text-xs text-gray-400 mt-0.5">
-                    {event.timezone}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 text-gray-700">
-                {event.location.mode === "venue" ? (
-                  <>
-                    <MapPin className="h-5 w-5 text-gray-400 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-bold text-gray-900">
-                        Physical Venue Location
-                      </p>
-                      <p className="text-xs text-gray-500 leading-normal mt-0.5">
-                        {event.location.address}
-                      </p>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <Globe className="h-5 w-5 text-gray-400 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-bold text-gray-900">
-                        Digital Virtual Event
-                      </p>
-                      <a
-                        href={event.location.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-xs text-blue-600 underline line-clamp-1 mt-0.5"
-                      >
-                        {event.location.url}
-                      </a>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <div className="flex items-center gap-3 text-gray-700">
-                <Users className="h-5 w-5 text-gray-400 shrink-0" />
-                <div>
-                  <p className="font-bold text-gray-900">
-                    {event.capacity.toLocaleString()} Max Capacity Seats
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3 flex items-center gap-1.5">
-                <Ticket className="h-4 w-4 text-gray-400" /> Ticket Options
-              </h4>
-              <div className="space-y-3">
-                {event.ticketTiers.map((tier) => (
-                  <div
-                    key={tier.id}
-                    className="p-3 border border-gray-100 rounded-xl bg-gray-50/50 flex justify-between items-center text-sm"
-                  >
-                    <div>
-                      <p className="font-bold text-gray-900">{tier.name}</p>
-                      <p className="text-[10px] text-gray-400 mt-0.5">
-                        Sales Window: {tier.saleWindow.start} —{" "}
-                        {tier.saleWindow.end}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-black text-gray-900">${tier.price}</p>
-                      <p className="text-[10px] text-gray-500 uppercase font-medium">
-                        {tier.qty} left
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {event.promoCodes.length > 0 && (
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3 flex items-center gap-1.5">
-                  <Percent className="h-4 w-4 text-gray-400" /> Active Promo
-                  Codes
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {event.promoCodes.map((code) => (
-                    <div
-                      key={code.id}
-                      className="flex items-center gap-1.5 text-xs bg-gray-100 border border-gray-200 rounded-md px-2.5 py-1"
-                    >
-                      <span className="font-mono font-bold text-gray-900 select-all">
-                        {code.code}
-                      </span>
-                      <span className="text-gray-400">|</span>
-                      <span className="text-gray-600 font-medium">
-                        {code.type === "percentage"
-                          ? `${code.value}% off`
-                          : `$${code.value} off`}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div> */}
       </div>
     </div>
   );

@@ -30,7 +30,7 @@ export function StatusTabs({ counts, activeStatus, search }: StatusTabsProps) {
     if (status !== "all") params.set("status", status);
     if (search) params.set("search", search);
     const qs = params.toString();
-    return qs ? `/admin/event-moderations?${qs}` : "/admin/event-moderations";
+    return qs ? `/event-listing?${qs}` : "/event-listing";
   }
 
   return (

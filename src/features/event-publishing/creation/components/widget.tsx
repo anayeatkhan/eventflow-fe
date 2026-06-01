@@ -109,7 +109,7 @@ export default function EventPublishingWidget() {
           : eventType === "personal"
             ? eventPersonalConfigConfig
             : [],
-    3: eventTicketsConfig, // 👈 add this
+    3: eventTicketsConfig,
   };
 
   const handleStepNavigation = async (targetStep: number) => {
@@ -156,13 +156,11 @@ export default function EventPublishingWidget() {
           </div>
         </header>
 
-        {/* Page body */}
         <div className="mx-auto max-w-7xl px-4 py-10">
           <div className="rounded border border-zinc-200 bg-white p-8">
             {(STEP_CONFIGS[currentStep] ?? []).map((section, sectionIdx) => (
               <div
                 key={sectionIdx}
-                // 🚀 Senior Move: This turns every "fields" object into a stylized row/grid group!
                 className={cn(
                   "grid gap-5 border-b border-zinc-100 pb-6 last:border-0 last:pb-0",
                   section.fields.length > 1
@@ -177,7 +175,6 @@ export default function EventPublishingWidget() {
             ))}
           </div>
 
-          {/* Nav controls */}
           <div className="mt-6 flex items-center justify-between">
             <button
               type="button"

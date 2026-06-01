@@ -42,13 +42,6 @@ interface FormValues {
   campaignConfig: CampaignConfig;
 }
 
-/**
- * --------------------------------------------------------------------
- * INTERNAL CORE COMPONENT: STRONGLY TYPED IMAGE UPLOADER
- * --------------------------------------------------------------------
- * Senior Move: Extracted cleanly to consume custom field shapes,
- * using useController to bypass context lifecycle collisions inside loops.
- */
 type ImageUploadProps = { field: ImageUploadField };
 
 export function ImageUpload({ field }: ImageUploadProps) {
@@ -56,7 +49,7 @@ export function ImageUpload({ field }: ImageUploadProps) {
   const [replaceKey, setReplaceKey] = useState(0);
 
   const { field: rhf, fieldState } = useController({
-    name: field.name, // Casted dynamically to safely map multi-layered array sub-paths
+    name: field.name,
     control,
   });
 
@@ -116,11 +109,6 @@ export function ImageUpload({ field }: ImageUploadProps) {
   );
 }
 
-/**
- * --------------------------------------------------------------------
- * MAIN EXPORT: CAMPAIGN CONFIGURATION FIELD COMPONENT
- * --------------------------------------------------------------------
- */
 export function CampaignConfigFieldComponent({
   field,
 }: {
@@ -178,7 +166,6 @@ export function CampaignConfigFieldComponent({
 
   return (
     <div className="w-full space-y-10">
-      {/* 1. STRATEGIC CAMPAIGN GOAL SELECTOR */}
       <div className="space-y-4">
         <div>
           <h3 className="text-base font-semibold text-zinc-900 flex items-center gap-2">
@@ -229,7 +216,6 @@ export function CampaignConfigFieldComponent({
         )}
       </div>
 
-      {/* 2. DYNAMIC WORKFLOW SHOWCASE BUILDER */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
@@ -265,7 +251,6 @@ export function CampaignConfigFieldComponent({
           {cardFields.map((cardField, index) => {
             const itemError = campaignErrors?.cards?.[index];
 
-            // Structural alignment transformation mapping to match engine field contract
             const dynamicImageConfig: ImageUploadField = {
               type: "image-upload",
               name: `${field.name}.cards.${index}.image` as unknown as ImageUploadField["name"],
@@ -305,7 +290,6 @@ export function CampaignConfigFieldComponent({
                   </Button>
                 </CardHeader>
                 <CardContent className="space-y-4 px-5 pb-5">
-                  {/* END-TO-END SYSTEM ASSET UPLOADER MOUNT */}
                   <div className="w-full pb-2">
                     <ImageUpload field={dynamicImageConfig} />
                   </div>
@@ -417,7 +401,6 @@ export function CampaignConfigFieldComponent({
         </div>
       </div>
 
-      {/* 3. CORE PLATFORM PRIMARY CALL TO ACTION */}
       <div className="space-y-4">
         <div>
           <h3 className="text-base font-semibold text-zinc-900 flex items-center gap-2">
@@ -482,7 +465,6 @@ export function CampaignConfigFieldComponent({
         </Card>
       </div>
 
-      {/* 4. PROGRAMMATIC LEAD CAPTURE SYSTEM */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>

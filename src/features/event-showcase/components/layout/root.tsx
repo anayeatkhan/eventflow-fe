@@ -1,9 +1,9 @@
 import { Plus } from "lucide-react";
+import Link from "next/link";
 
 import { getFilteredEvents, getStatusCounts } from "../../data/events";
 import { StatusFilter } from "../../types";
 import { EventTable } from "../event-table";
-import { EventsHeader } from "./header";
 import { EventsStatusBar } from "./status";
 
 interface EventsRootShowcaseProps {
@@ -40,7 +40,7 @@ export function EventsRootShowcase({
   return (
     <div className="min-h-screen bg-[#f3f2ed] font-[family-name:var(--font-geist-sans)]">
       {/* ── Header ─────────────────────────────── */}
-      <EventsHeader />
+      {/* <EventsHeader /> */}
 
       {/* ── Main content ───────────────────────── */}
       <main className="mx-auto max-w-7xl px-6 py-8">
@@ -56,8 +56,13 @@ export function EventsRootShowcase({
           </div>
 
           <button className="inline-flex items-center gap-2 rounded-[7px] bg-neutral-900 px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-all hover:bg-neutral-700 active:scale-[0.98]">
-            <Plus className="h-4 w-4" />
-            Create event
+            <Link
+              href={"/create-event"}
+              className="flex gap-2 items-center justify-center"
+            >
+              <Plus className="h-4 w-4" />
+              Create event
+            </Link>
           </button>
         </div>
 

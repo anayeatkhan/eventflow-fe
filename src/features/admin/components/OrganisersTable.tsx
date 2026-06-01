@@ -31,8 +31,7 @@ function formatGmv(k: number): string {
 
 export default function OrganisersTable({ organisers }: Props) {
   return (
-    <div className="flex-1 overflow-auto px-8 py-6">
-      {/* Section title block */}
+    <div className="flex-1 px-8 py-6">
       <div className="mb-6 flex items-end justify-between">
         <div>
           <p className="mb-1 text-[11px] font-bold tracking-[0.15em] text-neutral-400 uppercase">

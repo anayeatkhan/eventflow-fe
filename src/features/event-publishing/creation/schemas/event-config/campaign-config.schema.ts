@@ -2,9 +2,6 @@ import { z } from "zod";
 
 import { uploadedImageSchema } from "../shared/image.schema";
 
-/**
- * Domain-Specific Branded Type for absolute structural safety
- */
 declare const brand: unique symbol;
 export type CardId = string & { [brand]: "CardId" };
 
@@ -29,11 +26,7 @@ export const CAMPAIGN_GOALS = [
 
 export type CampaignGoalId = (typeof CAMPAIGN_GOALS)[number]["id"];
 
-/**
- * Individual Showcase/Highlight Card layout
- */
 export const campaignCardSchema = z.object({
-  // Using z.custom ensures the type definition matches CardId across input/output phases
   id: z.custom<CardId>((val) => typeof val === "string"),
   title: z
     .string()
@@ -58,9 +51,6 @@ export const campaignCardSchema = z.object({
 
 export type CampaignCard = z.infer<typeof campaignCardSchema>;
 
-/**
- * Dynamic Field Field Configuration Framework for Lead Capture Management
- */
 const leadFieldControlSchema = z.object({
   enabled: z.boolean(),
   required: z.boolean(),
@@ -72,7 +62,6 @@ export const campaignConfigSchema = z
       message: "Please select a core strategic campaign goal.",
     }),
 
-    // Core conversion content matrices
     cards: z
       .array(campaignCardSchema)
       .min(1, "Add at least one highlight card to convert visitors.")
@@ -81,7 +70,6 @@ export const campaignConfigSchema = z
         "Limit campaign showcases to 4 highlights for optimal layout density.",
       ),
 
-    // Primary Core CTA Matrix
     primaryCtaType: z.enum([
       "register",
       "book_ticket",
@@ -101,7 +89,6 @@ export const campaignConfigSchema = z
       .or(z.literal(""))
       .optional(),
 
-    // Lead Capture Engine Config
     leadCaptureEnabled: z.boolean(),
     leadFields: z.object({
       name: leadFieldControlSchema,
@@ -115,14 +102,12 @@ export const campaignConfigSchema = z
       .min(5, "Provide a helpful confirmation message.")
       .max(150),
 
-    // Distribution SEO metrics
     allowSocialSharing: z.boolean(),
     metaTitle: z.string().trim().max(70).optional(),
     metaDescription: z.string().trim().max(160).optional(),
     trackingPixelId: z.string().trim().optional(),
   })
   .superRefine((data, ctx) => {
-    // Architectural Rule: If Primary Action targets an external asset, an absolute URL is required.
     if (data.primaryCtaType === "external_link" && !data.primaryCtaUrl) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -132,7 +117,6 @@ export const campaignConfigSchema = z
       });
     }
 
-    // Architectural Rule: Enforce Email collection integrity if Lead Capture is enabled.
     if (data.leadCaptureEnabled && !data.leadFields.email.enabled) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

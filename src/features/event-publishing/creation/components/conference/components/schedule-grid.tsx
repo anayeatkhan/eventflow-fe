@@ -21,8 +21,6 @@ interface ScheduleGridProps {
 }
 
 export function ScheduleGrid({ day }: ScheduleGridProps) {
-  // useShallow prevents new array references on every render, which would
-  // cause Zustand's getServerSnapshot to throw "should be cached" and loop.
   const tracks = useConferenceStore(
     useShallow((s) =>
       Object.values(s.tracks)
@@ -37,8 +35,6 @@ export function ScheduleGrid({ day }: ScheduleGridProps) {
     ),
   );
 
-  // speakersById is a plain object — reference is stable across renders
-  // unless a speaker actually changes, so no useShallow needed here.
   const speakersById = useConferenceStore((s) => s.speakers);
 
   const addTrack = useConferenceStore((s) => s.addTrack);
@@ -104,7 +100,6 @@ export function ScheduleGrid({ day }: ScheduleGridProps) {
             ))
           )}
 
-          {/* Time slots + empty cells */}
           {slotStarts.map((m, i) => {
             const isHour = m % 60 === 0;
             return (
@@ -139,7 +134,6 @@ export function ScheduleGrid({ day }: ScheduleGridProps) {
             )),
           )}
 
-          {/* Sessions rendered on top of cells via grid placement */}
           {sessions.map((ses) => {
             const col = trackIndex(ses.trackId);
             if (col < 0) return null;

@@ -16,7 +16,6 @@ export function StepItem({
 
   return (
     <li className="contents">
-      {/* Step node */}
       <Tag
         {...(isClickable
           ? {
@@ -33,7 +32,6 @@ export function StepItem({
       >
         <StepIndicator stepNumber={stepNumber} status={status} />
 
-        {/* Labels — hide on xs, show from sm+ */}
         <div className="hidden flex-col items-center gap-0.5 sm:flex">
           <span
             className={cn(
@@ -60,7 +58,6 @@ export function StepItem({
         </div>
       </Tag>
 
-      {/* Connector — rendered as sibling in the flex row */}
       {!isLast && <StepConnector status={status} />}
     </li>
   );

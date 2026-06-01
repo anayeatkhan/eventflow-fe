@@ -23,7 +23,7 @@ export const ORGANIZERS_NAV_DATA: NavGroup[] = [
     items: [
       {
         label: "Events",
-        href: "/events",
+        href: "/event-listing",
         icon: CalendarDays,
       },
     ],

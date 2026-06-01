@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: "Organisers", href: "/organizers" },
   { label: "Admin", href: "/event-moderations" },
   { label: "Create Event", href: "/create-event" },
+  { label: "Apply to organizer", href: "/apply-to-organise" },
 ];
 
 export function Header() {

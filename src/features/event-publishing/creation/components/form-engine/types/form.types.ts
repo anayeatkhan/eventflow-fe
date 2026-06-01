@@ -16,7 +16,6 @@ export type SelectionOption<T extends string> = {
 
 export type FormValues = EventFormValues;
 
-// 1. The Senior Magic: Recursive Path Finder (Stays unchanged, automatically resolves new sub-objects!)
 export type FieldPath<T> = T extends RegExp | Date
   ? never
   : T extends object
@@ -27,20 +26,18 @@ export type FieldPath<T> = T extends RegExp | Date
       }[keyof T & string]
     : never;
 
-// 2. The Updated BaseField Definition
 type BaseField<
   FormSchema extends object,
   Type extends string,
   NameRestriction extends FieldPath<FormSchema> = FieldPath<FormSchema>,
 > = {
-  name: NameRestriction; // Must be a valid string path from the schema
+  name: NameRestriction;
   type: Type;
   label?: string;
   hint?: string;
   required?: boolean;
 };
 
-// ─── EXISTING PRIMITIVE FIELD DEFINITIONS ────────────────────────────────────
 export type SelectionCardField<T extends string> = BaseField<
   FormValues,
   "selection-card",
@@ -167,9 +164,7 @@ export type PromoCodesField = BaseField<
   "promoCodes"
 >;
 
-// 3. Updated Type Map Matrix Containing Deep Configuration Schemas
 export type FieldMap = {
-  // Step 00 / 01 Fields
   eventType: EventTypeSelectorField;
   visibility: SelectionCardField<FormValues["visibility"]>;
   pricing: SelectionCardField<FormValues["pricing"]>;
@@ -200,7 +195,6 @@ export type FormConfig = Array<{
   fields: ConfigField[];
 }>;
 
-// Replace any rough cast inside FieldRegistryContract props with this signature:
 export type FieldRegistryContract = {
   [T in FieldMap[keyof FieldMap]["type"]]: React.ComponentType<{
     field: Extract<FieldMap[keyof FieldMap], { type: T }>;

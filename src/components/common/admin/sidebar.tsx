@@ -26,6 +26,11 @@ export const ADMIN_NAV_DATA: NavGroup[] = [
         href: "/event-moderations",
         icon: CalendarDays,
       },
+      {
+        label: "Organizer Moderations",
+        href: "/organizer-moderations",
+        icon: CalendarDays,
+      },
     ],
   },
 ];

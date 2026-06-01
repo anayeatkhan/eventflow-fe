@@ -15,18 +15,14 @@ import { TicketTiersFieldComponent } from "../fields/ticket-tiers-field";
 import { TimezoneSelectField } from "../fields/time-zone-select-field";
 import { FieldMap } from "../types/form.types";
 
-// 1. Resolve a clean union of every configuration object explicitly declared in FieldMap
 type AllPossibleFields = FieldMap[keyof FieldMap];
 
-// 2. Pure ESLint-Compliant Registry Contract Definition
 export type FieldRegistryContract = {
   [T in AllPossibleFields["type"]]: React.ComponentType<{
-    // Constrained precisely to a type matching your explicit configuration shapes
     field: Extract<AllPossibleFields, { type: T }>;
   }>;
 };
 
-// 3. Fully Typed Registry Object Blueprint
 export const fieldRegistry = {
   "selection-card": SelectionCardField,
   "event-type-selector": EventTypeSelectorField,

@@ -6,10 +6,10 @@ import { useController, useFormContext } from "react-hook-form";
 import {
   CardContentForm,
   CardDesignPanel,
-} from "@/features/personal/card-design-panel";
-import { GuestList } from "@/features/personal/guest-list";
-import { InvitationPreview } from "@/features/personal/invitition-preview";
-import { deriveGuestMeta } from "@/features/personal/utils";
+} from "@/features/event-publishing/creation/components/personal/card-design-panel";
+import { GuestList } from "@/features/event-publishing/creation/components/personal/guest-list";
+import { InvitationPreview } from "@/features/event-publishing/creation/components/personal/invitition-preview";
+import { deriveGuestMeta } from "@/features/event-publishing/creation/components/personal/utils";
 
 import {
   FontStyle,
@@ -51,7 +51,6 @@ export function PersonalConfigFieldComponent({ field }: Props) {
     [config, onChange],
   );
 
-  // Bridge: map PersonalConfig shape → what the existing components expect
   const cardContent = {
     name: config.cardName,
     message: config.cardMessage,
@@ -111,7 +110,7 @@ export function PersonalConfigFieldComponent({ field }: Props) {
               })
             }
             onExportCSV={() => {
-              /* wire CSV export if needed at publish time */
+              /* TODO: */
             }}
             onStatusChange={(id, status) =>
               patch({

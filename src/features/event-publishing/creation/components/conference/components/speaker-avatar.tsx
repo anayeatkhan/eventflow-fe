@@ -1,5 +1,6 @@
-import { initials } from "@/features/conference/utils";
 import { cn } from "@/lib/utils";
+
+import { initials } from "../utils";
 
 interface SpeakerAvatarProps {
   name: string;

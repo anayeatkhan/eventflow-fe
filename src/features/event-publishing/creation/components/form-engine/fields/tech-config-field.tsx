@@ -2,32 +2,21 @@
 import { useEffect } from "react";
 import { useController } from "react-hook-form";
 
-import { PassesPanel } from "@/features/conference/components/passes-panel";
-import { ScheduleBuilder } from "@/features/conference/components/schedule-builder";
-import { SpeakersPanel } from "@/features/conference/components/speakers-panel";
-import { useConferenceStore } from "@/features/conference/store";
-
+import { PassesPanel } from "../../conference/components/passes-panel";
+import { ScheduleBuilder } from "../../conference/components/schedule-builder";
+import { SpeakersPanel } from "../../conference/components/speakers-panel";
+import { useConferenceStore } from "../../conference/store";
 import type { TechConfigField } from "../types/form.types";
 
 interface Props {
   field: TechConfigField;
 }
 
-/**
- * Bridge: Zustand store → React Hook Form.
- *
- * The Zustand store is the live editor state.
- * On every store change, we project a snapshot into RHF so
- * validation (and the stepper gate) always reflects current state.
- */
 export function TechConfigFieldComponent({ field: _field }: Props) {
   const { field: rhfField, fieldState } = useController({
     name: "techConfig",
   });
 
-  // Project Zustand → RHF on every store mutation.
-  // useConferenceStore subscription is fine here because this component
-  // only mounts when eventType === "tech" (step 2).
   useEffect(() => {
     return useConferenceStore.subscribe((state) => {
       const days = Object.values(state.days).sort(

@@ -24,7 +24,7 @@ function formatDateTime(dateStr: string, timeStr: string) {
 
 export function EventCard({ event }: { event: EventDisplayData }) {
   return (
-    <Link href={`/events/${event.id}`}>
+    <Link href={`/event-discovery/${event.id}`}>
       <article className="group relative flex h-[400px] flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 transition-shadow hover:shadow-md cursor-pointer">
         {/* Top Banner (Mocking Image) */}
         <div

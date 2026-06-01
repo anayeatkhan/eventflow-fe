@@ -15,12 +15,11 @@ export const isValidDateTimeRange = (
   endDate: string,
   endTime: string,
 ): boolean => {
-  const formatString = "yyyy-MM-dd HH:mm"; // Matches standard HTML5 date/time inputs
+  const formatString = "yyyy-MM-dd HH:mm";
 
   const start = parse(`${startDate} ${startTime}`, formatString, new Date());
   const end = parse(`${endDate} ${endTime}`, formatString, new Date());
 
-  // Defensive check: Ensure both dates successfully parsed into valid date objects
   if (!isValid(start) || !isValid(end)) {
     return false;
   }
@@ -85,7 +84,6 @@ export const eventSchema = z
       .string()
       .min(20, "Please provide a more detailed event description."),
 
-    // 🎯 Rigid array validator enforcing the max limit seen in the asset layout
     tags: z
       .array(z.string())
       .min(1, "Please select at least one tag.")
@@ -99,7 +97,6 @@ export const eventSchema = z
     promoCodes: promoCodesSchema,
   })
   .superRefine((data, ctx) => {
-    // ─── 1. Strict Template Verification ─────────────────────────────────────
     if (data.eventType === "personal") {
       if (!data.templateId) {
         ctx.addIssue({
@@ -126,7 +123,6 @@ export const eventSchema = z
       }
     }
 
-    // ─── 3. Tech Config Required When eventType === "tech" ──────────────────────
     if (data.eventType === "tech") {
       if (!data.techConfig) {
         ctx.addIssue({
@@ -136,17 +132,13 @@ export const eventSchema = z
           path: ["techConfig"],
         });
       }
-      // Zod already validates the shape if techConfig is non-null,
-      // but we surface a top-level sentinel so the stepper can block "Continue".
     }
 
-    // ─── 2. Pricing Model Compatibility Matrix ──────────────────────────────
     const selectedTypeConfig = EVENT_TYPES.find((e) => e.id === data.eventType);
 
     if (selectedTypeConfig) {
       const allowedModel = selectedTypeConfig.pricing; // "free" | "paid" | "both"
 
-      // Form is 'free', but target event type demands 'paid'
       if (data.pricing === "free" && allowedModel === "paid") {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
@@ -155,7 +147,6 @@ export const eventSchema = z
         });
       }
 
-      // Form is 'paid', but target event type only permits 'free' (Resiliency fallback)
       if (data.pricing === "paid" && allowedModel === "free") {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
@@ -165,7 +156,6 @@ export const eventSchema = z
       }
     }
 
-    // Clean, robust date checking
     const hasAllFields =
       data.startDate && data.endDate && data.startTime && data.endTime;
     if (
